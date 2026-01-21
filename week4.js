@@ -39,10 +39,25 @@ console.log(longestName);
 
 // Task 4
 // Output all the names in alphabetical order.
+const sortedPeople = [...people].sort();
+
+sortedPeople.forEach((person) => {
+  console.log(person);
+});
 
 // Task 5
 // Output all the names in order from longest to shortest last name.
 // NB! last name (not full name)
+const sortedByLastNameLength = [...people].sort((a, b) => {
+  const lastNameA = a.split(" ").slice(-1)[0];
+  const lastNameB = b.split(" ").slice(-1)[0];
+
+  return lastNameB.length - lastNameA.length;
+});
+
+sortedByLastNameLength.forEach((person) => {
+  console.log(person);
+});
 
 // Task 6
 // Fix the following code
@@ -56,3 +71,22 @@ function f(ps) {
 
 people = f(people);
 console.log(people);
+
+// FIXED:
+
+function f(ps) {
+  const o = [];
+
+  for (let i = 0; i < ps.length; i++) {
+    const parts = ps[i].split(" ");
+    const firstName = parts[0];
+    const lastName = parts[parts.length - 1];
+
+    o.push({ firstName: firstName, lastName: lastName });
+  }
+
+  return o;
+}
+
+const peopleObjects = f(people);
+console.log(peopleObjects);
